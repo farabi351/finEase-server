@@ -13,8 +13,17 @@
   "type": "commonjs",
   "dependencies": {
     "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
     "express": "^5.2.1",
     "firebase-admin": "^14.2.0",
     "mongodb": "^7.5.0"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/farabi351/finEase-server.git"
+  },
+  "bugs": {
+    "url": "https://github.com/farabi351/finEase-server/issues"
+  },
+  "homepage": "https://github.com/farabi351/finEase-server#readme"
 }

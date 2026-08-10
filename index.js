@@ -2,6 +2,8 @@ const express =require('express');
 
 const cors = require('cors');
 
+require("dotenv").config();
+
 const { MongoClient, ServerApiVersion, ObjectId, Collection } = require('mongodb');
 
 const app=express();
@@ -10,9 +12,11 @@ const port = process.env.PORT || 3000;
 
 //const admin = require("firebase-admin");
 
-const { initializeApp, cert } = require("firebase-admin/app");
+// const { initializeApp, cert } = require("firebase-admin/app");
 
-const serviceAccount = require("./firebase-admin-sdk.json");
+// const { getAuth } = require("firebase-admin/auth");
+
+// const serviceAccount = require("./firebase-admin-sdk.json");
 
 
 //firebase admin sdk
@@ -20,11 +24,23 @@ const serviceAccount = require("./firebase-admin-sdk.json");
 
 
 
-initializeApp({
-  credential: cert(serviceAccount)
-});
+// initializeApp({
+//   credential: cert(serviceAccount)
+// });
 
 // console.log(admin);
+
+// const { initializeApp, cert } = require("firebase-admin/app");
+
+// const { getAuth } = require("firebase-admin/auth");
+
+// const serviceAccount = require("./serviceAccountKey.json");
+
+// initializeApp({
+//   credential: cert(serviceAccount)
+// });
+
+
 
 
 
@@ -34,47 +50,56 @@ app.use(cors());
 app.use(express.json());
 
 
-const verifyFireBaseToken=async(req,res,next)=>{
-  //if no header
-  if(!req.headers.authorization){
 
-    console.log(req.headers);
 
-    return res.status(401).send({message: 'no header unauthorized access'})
+// const verifyFireBaseToken=async(req,res,next)=>{
 
-  }
+//   console.log('in the verify middleware', req.headers.authorization);
+//   //if no header
+//   if(!req.headers.authorization){
 
-  const token= req.headers.authorization.split(' ')[1];
+//     console.log(req.headers);
 
-  console.log(token);
+//     return res.status(401).send({message: 'no header unauthorized access'})
 
-  //if no token
-  if(!token){
+//   }
 
-    return res.status(401).send({message: 'no token unauthorized access'})
+//   const token= req.headers.authorization.split(' ')[1];
 
-  }
+//   console.log(token);
 
-  // verify token
+//   //if no token
+//   if(!token){
 
-  try{
+//     return res.status(401).send({message: 'no token unauthorized access'})
 
-    const decoded = await admin.auth().verifyIdToken(token);
-    console.log('after decode token' , decoded);
-    req.token_email=decoded.email;
-    next();
+//   }
 
-  }
-  catch{
+//   // verify token
 
-    return res.status(401).send({message: 'wrong token unauthorized access'});
+//   try{
 
-  }
+//    // const decoded = await admin.auth().verifyIdToken(token);
+//    const decoded = await getAuth().verifyIdToken(token);
+//     console.log('after decode token' , decoded);
+//     req.token_email=decoded.email;
+//     next();
+
+//   }
+//   catch(error){
+
+//    console.log("Firebase verification error:", error);
+
+//     return res.status(401).send({message: 'wrong token unauthorized access'});
+
+//   }
 
 
   
 
-}
+// }
+
+
 
 
 
@@ -87,7 +112,7 @@ const verifyFireBaseToken=async(req,res,next)=>{
 
 //const uri = "mongodb+srv://farabistripe777_db_user:oT6nhv6u34yYX9XI@cluster0.5t9yead.mongodb.net/?appName=Cluster0";
 
-const uri = "mongodb://farabistripe777_db_user:LsgrlSt7FVjowMhN@ac-dji19ad-shard-00-00.5t9yead.mongodb.net:27017,ac-dji19ad-shard-00-01.5t9yead.mongodb.net:27017,ac-dji19ad-shard-00-02.5t9yead.mongodb.net:27017/?ssl=true&replicaSet=atlas-f0uivz-shard-0&authSource=admin&appName=Cluster0";
+const uri = `mongodb://${process.env.DB_USER}:${process.env.DB_PASS}@ac-dji19ad-shard-00-00.5t9yead.mongodb.net:27017,ac-dji19ad-shard-00-01.5t9yead.mongodb.net:27017,ac-dji19ad-shard-00-02.5t9yead.mongodb.net:27017/?ssl=true&replicaSet=atlas-f0uivz-shard-0&authSource=admin&appName=Cluster0`;
 
 
 
@@ -111,9 +136,9 @@ app.get('/',(req,res)=>{
 
 });
 
-app.listen(port,()=>{
-    console.log(`simple crud server is running on port ${port}`);
-});
+// app.listen(port,()=>{
+//     console.log(`simple crud server is running on port ${port}`);
+// });
 
 
 async function run() {
@@ -428,7 +453,7 @@ async function run() {
 
 
     // Send a ping to confirm a successful connection
-    await client.db("admin").command({ ping: 1 });
+   // await client.db("admin").command({ ping: 1 });
     console.log("Pinged your deployment. You successfully connected to MongoDB!");
   } finally {
     // Ensures that the client will close when you finish/error
@@ -438,6 +463,8 @@ async function run() {
 
 
 run().catch(console.dir);
+
+module.exports = app;
 
 
 
