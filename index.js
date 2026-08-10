@@ -136,9 +136,9 @@ app.get('/',(req,res)=>{
 
 });
 
-// app.listen(port,()=>{
-//     console.log(`simple crud server is running on port ${port}`);
-// });
+app.listen(port,()=>{
+    console.log(`simple crud server is running on port ${port}`);
+});
 
 
 async function run() {
@@ -462,7 +462,7 @@ async function run() {
 }
 
 
-//run().catch(console.dir);
+run().catch(console.dir);
 
 module.exports = app;
 
@@ -478,163 +478,6 @@ module.exports = app;
 
 
 
-
-
-
-// const express =require('express');
-
-// const cors= require('cors');
-
-// const app= express();
-
-// const port = process.env.port || 3000;
-
-// app.use(cors());
-
-// app.use(express.json());
-
-// app.get('/',(req,res)=>{
-//     res.send("user server is available");
-// });
-
-// const users=[
-
-//     {id:1,name:'sam',email:"A@b.com"},
-//     {id:2,name:'Cham',email:"A@b.com"},
-//     {id:3,name:'Kra',email:"A@b.com"},
-// ]
-
-// app.get('/users',(req,res)=>{
-//     res.send(users);
-// })
-
-// app.post('/users',(req,res)=>{
-//     console.log('post method called',req.body);
-//     const newUser=req.body;
-//     newUser.id=users.length+1;
-//     users.push(newUser);
-//     res.send(newUser);
-// });
-
-// app.listen(port,()=>{
-//     console.log(`user server started on port ${port}`);
-// });
-
-
-
-
-
-
-
-
-
-
-// see bellow--------------------->>>>>
-//+++++++++++++++++++++++++++++++++++++
-//$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
-
-
-// app.post('/users',async(req,res)=>{
-
-//      // console.log('hitting the users post api');
-
-//        const newUser=req.body;
-//        console.log('user info',newUser);
-
-//        const result=await usersCollection.insertOne(newUser);
-//        res.send(result);
-
-//    });
-
-
-
-
-
-
-
-
-//  app.get('/users',async(req,res)=>{
-
-  //       //checking query email in nodemon
-  //       console.log(req.query.email);
-
-  //       const email= req.query.email;
-  //       const query={};
-  //       if(email){
-  //           query.email=email;
-  //       }
-  //       //---------now put query into usersCollection.find() function
-  //       const cursor=usersCollection.find(query);
-
-  //       const result=await cursor.toArray();
-
-  //       res.send(result);
-
-         
-
-  //  });
-
-
-  //  app.get('/users/:id', async(req,res)=>{
-
-  //     const id = req.params.id;
-  //     console.log('need user with id',id);
-
-  //     const query={_id: new ObjectId(id)};
-
-  //     const result = await usersCollection.findOne(query);
-
-  //     res.send(result);
-
-
-  //  });
-
-
-
-
-  //  app.patch('/users/:id',async(req,res)=>{
-
-  //        const id =req.params.id;
-
-  //        const updatedUser=req.body;
-
-  //        console.log('to update ', id, updatedUser);
-
-  //        const query={_id: new ObjectId(id)}
-
-  //        const update = {
-                
-  //           $set:{
-
-  //               name:updatedUser.name,
-  //               email:updatedUser.email
-
-  //           }
-  //        }
-
-  //        const options={};
-
-  //        const result= await usersCollection.updateOne(query,update,options);
-
-  //        res.send(result);
-
-  //  });
-
-  //  app.delete('/users/:id',async(req,res)=>{
-
-  //      console.log(req.params.id);
-
-  //      //console.log('delete a user from database');
-
-  //      const id =req.params.id;
-
-  //      const query={_id: new ObjectId(id)}
-
-  //      const result = await usersCollection.deleteOne(query);
-
-  //      res.send(result);
-
-  //  });
 
 
 
