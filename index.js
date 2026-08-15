@@ -105,6 +105,252 @@ async function run() {
 
    });
 
+
+
+   //getting single item
+   
+       app.get('/transaction/:id',async(req,res)=>{
+   
+         const id=req.params.id;
+   
+         console.log("need user with id",id);
+   
+         //mongodb function to find single data in the database
+         const query={_id: new ObjectId(id)};
+         const myResult= await myCollection.findOne(query);
+         res.send(myResult);
+   
+   
+   
+      });
+   
+      //getting data for total amount of this category
+      app.get('/transaction-summary',async(req,res)=>{
+   
+       const email=req.query.email;
+   
+       //console.log("Email:", email);
+   
+       const result=await myCollection.aggregate([
+   
+         {
+           $match: {
+             email:email
+           }
+         },{
+           $group: {
+             _id: "$category",
+             totalAmount: { 
+               $sum: { $toDouble: "$amount" }
+             }
+           }
+         }
+       ]).toArray();
+   
+       res.send(result);
+   
+      });
+   
+   
+     
+   
+   
+   
+   
+   
+   
+   
+      //getting data for total income 
+   
+      app.get('/transaction-income',async(req,res)=>{
+   
+         const email=req.query.email;
+   
+         console.log(email);
+   
+         const result = await myCollection.aggregate([
+                  
+           {
+   
+             $match:{
+               email:email,
+                type: "income",
+             }
+   
+           },{
+   
+             $group:{
+               _id:"income",
+               
+                 totalIncome:{
+                   $sum:{$toDouble:"$amount"}
+                 
+               }
+             }
+   
+           }
+   
+         ]).toArray();
+   
+         res.send(result);
+   
+      });
+   
+   
+   //  getting data for total expense 
+   
+      app.get('/transaction-expense',async(req,res)=>{
+   
+         const email=req.query.email;
+   
+         console.log(email);
+   
+         const result = await myCollection.aggregate([
+                  
+           {
+   
+             $match:{
+               email:email,
+               type: "expense",
+             }
+   
+           },{
+   
+             $group:{
+               _id:"expense",
+               
+                 totalExpense:{
+                   $sum:{$toDouble:"$amount"}
+                 
+               }
+             }
+   
+           }
+   
+         ]).toArray();
+   
+         res.send(result);
+   
+      });
+   
+   
+      //getting data for monthly total
+   
+      app.get('/transaction-monthlyTotal',async(req,res)=>{
+   
+       const email=req.query.email;
+   
+       console.log(email);
+   
+       const result=await myCollection.aggregate([
+   
+        {
+         $match:{
+           email:email,
+           type:"income"
+         }
+        },
+   
+        {
+         $addFields:{
+           dateObj:{
+             $dateFromString:{
+               dateString:"$date"
+             }
+           }
+         }
+        },
+   
+        {
+         $group:{
+           _id:{
+             year:{$year: "$dateObj"},
+             month:{$month: "$dateObj"}
+           },
+   
+           totalIncome:{
+             $sum: {
+               $toDouble: "$amount"
+             }
+           }
+         }
+        },
+   
+          {
+         $sort: {
+           "_id.year": 1,
+           "_id.month": 1
+         }
+       }
+   
+   
+   
+   
+       ]).toArray();
+     
+   
+       res.send(result);
+   
+   
+      });
+   
+   
+   
+   
+   
+   
+   
+   
+      //update data
+   
+      app.patch('/transaction/:id',async(req,res)=>{
+   
+          const id = req.params.id;
+          const updatedUser=req.body;
+   
+          console.log('to update', id,updatedUser)
+          const query={_id: new ObjectId(id)}
+          
+          const update={
+             $set:{
+   
+               type: updatedUser.type,
+               description:updatedUser.description,
+               category:updatedUser.category,
+               amount:updatedUser.amount,
+               date:updatedUser.date,
+   
+             }
+          }
+   
+          const options={}
+   
+          const result=await myCollection.updateOne(query,update,options);
+   
+          res.send(result);
+   
+   
+   
+      });
+   
+   
+     app.delete('/transaction/:id',async(req,res)=>{
+   
+       console.log(req.params.id);
+   
+       console.log('delete a user from database')
+   
+       const id=req.params.id;
+   
+       //mongodb functions that delete data inside the database
+       const query={_id: new ObjectId(id)};
+       const result= await myCollection.deleteOne(query);
+   
+       res.send(result);
+   
+   
+     });
+
    
 
 
