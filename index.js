@@ -33,6 +33,10 @@ const client = new MongoClient(uri, {
 
 
 
+ //this is mongodb function to initialize database
+   const myDatabase=client.db("myDatabase");
+   const myCollection=myDatabase.collection("usersTransactions");
+
 
 
 
@@ -45,11 +49,21 @@ async function run() {
 
    //add database related apis here
 
-   //this is mongodb function to initialize database
-   const myDatabase=client.db("myDatabase");
-   const myCollection=myDatabase.collection("usersTransactions");
 
 
+    app.post('/transaction',async(req,res)=>{
+
+        //console.log('hitting the transactions post api');
+        const newUser=req.body;
+        console.log('user info',newUser);
+
+        //this is mongodb function for inserting user into the database
+        const result= await myCollection.insertOne(newUser);
+        res.send(result);
+
+   });
+
+  
  
 
    //getting all data from the server
