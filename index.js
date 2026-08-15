@@ -4,14 +4,20 @@ const cors = require('cors');
 
 require("dotenv").config();
 
+const app=express();
+
+
+const port = process.env.PORT || 3000;
+
 const { MongoClient, ServerApiVersion, ObjectId, Collection } = require('mongodb');
 
-const app=express();
+
+
 
 app.use(cors());
 app.use(express.json());
 
-const port = process.env.PORT || 3000;
+
 
 
 
@@ -32,11 +38,15 @@ const client = new MongoClient(uri, {
 });
 
 
+app.get('/',(req,res)=>{
+
+    res.send('fin ease sever is running');
+})
+
+
 
  //this is mongodb function to initialize database
-   const myDatabase=client.db("myDatabase");
-   const myCollection=myDatabase.collection("usersTransactions");
-
+  
 
 
 
@@ -47,7 +57,12 @@ async function run() {
     // Connect the client to the server	(optional starting in v4.7)
     await client.connect();
 
+
+
    //add database related apis here
+   const myDatabase=client.db("myDatabase");
+   const myCollection=myDatabase.collection("usersTransactions");
+
 
 
 
@@ -105,7 +120,9 @@ async function run() {
 
 run().catch(console.dir);
 
-module.exports = app;
+app.listen(port, ()=>{
+    console.log(`smart server is running on port: ${port}`);
+})
 
 
 
