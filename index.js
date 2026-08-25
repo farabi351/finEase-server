@@ -52,19 +52,8 @@ app.get('/',(req,res)=>{
 
 
 
-async function run() {
-  try {
-    // Connect the client to the server	(optional starting in v4.7)
-    await client.connect();
-
-
-
-   //add database related apis here
-   const myDatabase=client.db("myDatabase");
-   const myCollection=myDatabase.collection("usersTransactions");
-
-
-
+const myDatabase = client.db("myDatabase");
+const myCollection = myDatabase.collection("usersTransactions");
 
     app.post('/transaction',async(req,res)=>{
 
@@ -353,22 +342,17 @@ async function run() {
 
    
 
+client.connect()
+  .then(() => console.log("Connected to MongoDB"))
+  .catch((error) => console.error("MongoDB connection failed:", error));
 
-    // Send a ping to confirm a successful connection
-   // await client.db("admin").command({ ping: 1 });
-    console.log("Pinged your deployment. You successfully connected to MongoDB!");
-  } finally {
-    // Ensures that the client will close when you finish/error
-    //await client.close();
-  }
-}
+module.exports = app;
 
-
-run().catch(console.dir);
-
-app.listen(port, ()=>{
+if (require.main === module) {
+  app.listen(port, () => {
     console.log(`smart server is running on port: ${port}`);
-})
+  });
+}
 
 
 
